@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFDF9">
+  <title>أحلام اليابان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="العودة إلى الرئيسية">
+      <span class="brand-mark">أ</span>
+      <span>أحلام اليابان</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح قائمة التنقل" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="mainNav" aria-label="التنقل الرئيسي">
+      <a href="#home" data-page="home" class="nav-link active">الرئيسية</a>
+      <a href="#directory" data-page="directory" class="nav-link">قائمة الأنمي</a>
+      <a href="#videos" data-page="videos" class="nav-link">العروض التشويقية</a>
+      <a href="#culture" data-page="culture" class="nav-link">ثقافة اليابان</a>
+      <a href="#watchlist" data-page="watchlist" class="nav-link">
+        قائمتي <span class="watchlist-count" id="watchlistCount">0</span>
+      </a>
+    </nav>
+  </header>
+
+  <main id="app">
+    <section class="page active" id="home" data-title="الرئيسية">
+      <div class="hero">
+        <div class="petals" id="petals" aria-hidden="true"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <span class="eyebrow">رحلة بين الخيال والحضارة</span>
+          <h1>اكتشف سحر الأنمي وأجواء اليابان الساحرة</h1>
+          <p>كل موسم يحمل معه قصة جديدة ومغامرة لا تُنسى، ابحث عن شغفك القادم وعِش تفاصيل الثقافة اليابانية الأصيلة</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" type="button" data-go="directory">تصفح الأنمي</button>
+            <button class="btn btn-glass" type="button" data-go="videos">
+              <span class="play-icon">▶</span> شاهد العروض التشويقية
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container section">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">اختياراتنا لك</span>
+            <h2>عروض تشويقية مميزة</h2>
+          </div>
+          <button class="text-button" type="button" data-go="videos">عرض المكتبة ←</button>
+        </div>
+        <div class="trailer-grid" id="featuredTrailers"></div>
+      </div>
+
+      <div class="container section trending-section">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">الأكثر شعبية هذا الموسم</span>
+            <h2>أعمال رائجة الآن</h2>
+          </div>
+          <button class="text-button" type="button" data-go="directory">استكشف الكل ←</button>
+        </div>
+        <div class="anime-grid compact" id="trendingGrid"></div>
+      </div>
+    </section>
+
+    <section class="page" id="directory" data-title="قائمة الأنمي">
+      <div class="container directory-page">
+        <div class="page-heading">
+          <span class="section-kicker">اكتشف عالم الأنمي</span>
+          <h1>دليلك إلى أكبر مغامرات الخيال</h1>
+          <p>اختر ما يناسب مزاجك من الأكشن والجُمل الهادئة والقصص الرومانسية</p>
+        </div>
+        <div class="directory-tools">
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="animeSearch" type="search" placeholder="ابحث عن اسم الأنمي..." autocomplete="off">
+          </label>
+          <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="تصنيف الأنمي">
+            <button type="button" class="filter-tab active" data-category="الكل">الكل</button>
+            <button type="button" class="filter-tab" data-category="أكشن">أكشن</button>
+            <button type="button" class="filter-tab" data-category="شريحة من الحياة">شريحة من الحياة</button>
+            <button type="button" class="filter-tab" data-category="خيال">خيال</button>
+            <button type="button" class="filter-tab" data-category="رومانسي">رومانسي</button>
+          </div>
+        </div>
+        <div class="results-meta"><span id="resultsCount">0 عمل</span></div>
+        <div class="anime-grid" id="animeGrid"></div>
+        <div class="no-results" id="noResults" hidden>
+          <span>🌸</span>
+          <h3>لم نجد عملاً بهذا الاسم</h3>
+          <p>جرّب كلمة أخرى أو اختر تصنيفاً مختلفاً</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="videos" data-title="العروض التشويقية">
+      <div class="container video-page">
+        <div class="page-heading cinema-heading">
+          <span class="section-kicker">الآن على الشاشة</span>
+          <h1>مكتبة العروض التشويقية ومشاهد الأنمي</h1>
+        </div>
+        <div class="cinema-layout">
+          <div class="player-stage">
+            <div class="video-frame" id="mainVideoFrame"></div>
+            <div class="video-info">
+              <span class="video-category" id="mainVideoCategory">مشهد مميز</span>
+              <h2 id="mainVideoTitle"></h2>
+              <p id="mainVideoDescription"></p>
+            </div>
+          </div>
+          <aside class="playlist" id="videoPlaylist" aria-label="قائمة الفيديوهات"></aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="culture" data-title="ثقافة اليابان">
+      <div class="culture-hero">
+        <div>
+          <span class="section-kicker">مقالة موسوعية مصورة</span>
+          <h1>اليابان الحقيقية وراء عالم الأنمي</h1>
+          <p>رحلة في تقاليدٍ عريقة وأماكنٍ ملهمة صنعت خلفيات حكايات تحبها الملايين.</p>
+        </div>
+      </div>
+      <div class="container culture-grid" id="cultureGrid"></div>
+    </section>
+
+    <section class="page" id="watchlist" data-title="قائمتي المفضلة">
+      <div class="container watchlist-page">
+        <div class="page-heading watchlist-heading">
+          <span class="section-kicker">مجموعتك الخاصة</span>
+          <h1>قائمتي المفضلة</h1>
+        </div>
+        <div class="watchlist-meta">
+          <span id="watchlistLabel">0 أعمال محفوظة</span>
+        </div>
+        <div class="anime-grid" id="watchlistGrid"></div>
+        <div class="empty-state" id="emptyWatchlist">
+          <div class="empty-art">♡</div>
+          <h2>قائمتك المفضلة فارغة حالياً</h2>
+          <p>استكشف عالم الأنمي وأضف أعمالك المفضلة!</p>
+          <button class="btn btn-primary" type="button" data-go="directory">استكشف قائمة الأنمي</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <span class="brand-mark">أ</span>
+      <div>
+        <strong>أحلام اليابان</strong>
+        <p>بوابتك إلى القصص والثقافة اليابانية</p>
+      </div>
+    </div>
+    <p>جميع الحقوق محفوظة © 2026</p>
+  </footer>
+
+  <div class="modal-backdrop" id="animeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" type="button" aria-label="إغلاق">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
